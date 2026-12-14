@@ -9,6 +9,12 @@ public class HumoAmbiente : MonoBehaviour
     public static bool HayHumoActivo { get; private set; }
     bool activo;
 
+    void Awake()
+    {
+        HayHumoActivo = false;
+        RenderSettings.fog = false;
+    }
+
     public void Activar()
     {
         activo = true;
@@ -17,6 +23,13 @@ public class HumoAmbiente : MonoBehaviour
         RenderSettings.fogMode = FogMode.ExponentialSquared;
         RenderSettings.fogColor = colorHumo;
         RenderSettings.fogDensity = 0f;
+    }
+
+    public void FrenarHumo()
+    {
+        if (!activo) return;
+        densidadMaxima = Mathf.Min(densidadMaxima, 0.025f);
+        RenderSettings.fogDensity = Mathf.Min(RenderSettings.fogDensity, densidadMaxima);
     }
 
     void Update()

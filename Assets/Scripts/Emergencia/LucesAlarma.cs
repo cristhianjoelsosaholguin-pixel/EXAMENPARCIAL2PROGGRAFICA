@@ -14,6 +14,8 @@ public class LucesAlarma : MonoBehaviour
     {
         luces = GetComponentsInChildren<Light>(true);
         if (sol == null) sol = RenderSettings.sun;
+        foreach (Light luz in luces)
+            if (luz != null) luz.enabled = false;
     }
 
     public void Activar()

@@ -36,8 +36,17 @@ Al sonar la alarma, evacúa al patio verde, activa el pulsador, revisa/cierra la
 ## Ejecutar
 Abrir `Assets/Scenes/Escenario.unity` en Unity 6000.7.0f1 o compatible y presionar Play. El generador crea el edificio y sistemas al iniciar la escena.
 
+## Validación antes de presentar
+1. Abrir la carpeta del proyecto con Unity 6000.7.0f1.
+2. Esperar a que Unity importe la carpeta `Library` y compile los scripts.
+3. Abrir `Assets/Scenes/Escenario.unity` y presionar Play.
+4. Verificar: alarma a los 6 segundos, humo creciente, luces y señales de emergencia, bloqueo a los 25 segundos, 24 personas evacuando y tres personas rescatables.
+5. Alcanzar el patio verde después de activar el pulsador, cerrar la puerta y rescatar a las tres personas.
+
 ## Build Windows
-Desde Unity usa **FICCT > Build Windows**, o abre **File > Build Profiles > Windows > Build** y selecciona `Build/Windows`.
+Desde Unity usa **FICCT > Build Windows**, o abre **File > Build Profiles > Windows > Build**, selecciona **Windows**, añade `Assets/Scenes/Escenario.unity` y pulsa **Build** para usar `Build/Windows`.
+
+Si Unity muestra errores de licencias o scripts en modo batch, ejecuta la build desde la interfaz gráfica.
 
 ## Validación rápida
 1. Esperar a que aparezcan 24 personas y las tres personas atrapadas.
@@ -46,4 +55,9 @@ Desde Unity usa **FICCT > Build Windows**, o abre **File > Build Profiles > Wind
 4. Activar pulsador y puerta; rescatar a las tres personas y llevarlas al patio.
 
 ## Video de respaldo
-Grabar 2–3 minutos mostrando la alarma, el movimiento, el agachado, el extintor, los rescates, el bloqueo y la llegada al patio. Guardar como `Video/SimulacroFICCT.mp4`.
+Grabar 2–3 minutos mostrando: inicio normal, alarma, movimiento, agacharse, extintor, rescate de una persona, bloque de ruta, pulsador, puerta y llegada al patio. Guardar como `Video/SimulacroFICCT.mp4`.
+
+## Entrega Git
+```bash
+git push origin main
+```

@@ -119,11 +119,6 @@ public class GeneradorEscenarioFICCT : MonoBehaviour
         if (FindObjectOfType<SimulacroManager>() == null) new GameObject("SimulacroManager").AddComponent<SimulacroManager>();
         Transform punto = GameObject.Find("ZonaPatioPuntoEncuentro")?.transform;
         SimulacroManager.Instancia.PuntoEncuentro = punto;
-
-        GameObject humoObj=new GameObject("HumoAmbiental");
-        humoObj.AddComponent<HumoAmbiente>().Activar();
-        humoObj.GetComponent<HumoAmbiente>().enabled=false;
-        HumoAmbiente humo=humoObj.GetComponent<HumoAmbiente>();
     }
 
     void CrearPersonas()
@@ -138,7 +133,7 @@ public class GeneradorEscenarioFICCT : MonoBehaviour
             GameObject cuerpo=new GameObject("Cuerpo");cuerpo.transform.SetParent(p.transform,false);cuerpo.transform.localPosition=Vector3.zero;
             MeshFilter mf=cuerpo.AddComponent<MeshFilter>();mf.sharedMesh=Resources.GetBuiltinResource<Mesh>("Capsule.fbx");
             MeshRenderer mr=cuerpo.AddComponent<MeshRenderer>();mr.sharedMaterial=Mat(i%3==0?new Color(.2f,.5f,.9f):new Color(.8f,.65f,.45f));
-            cuerpo.transform.localScale=new Vector3(.45f,1f,.45f);
+            cuerpo.transform.localScale = new Vector3(.45f, 1f, .45f);
             CapsuleCollider col=p.AddComponent<CapsuleCollider>();col.height=1.8f;col.radius=.35f;col.center=Vector3.up;
 
             NavMeshAgent agente=p.AddComponent<NavMeshAgent>();agente.radius=.25f;agente.height=1.8f;agente.speed=1.8f;
@@ -200,12 +195,17 @@ public class GeneradorEscenarioFICCT : MonoBehaviour
         if(humos.Length==0)new GameObject("HumoEmergencia").AddComponent<HumoAmbiente>();
 
         CreateLucesAlarma();
+        new GameObject("AlarmaProcedural").AddComponent<AlarmaAudio>();
     }
 
     void CreateLucesAlarma()
     {
         GameObject luzes=new GameObject("LucesAlarma");
-        LucesAlarma la=luzes.AddComponent<LucesAlarma>();
+        foreach (var linterna in FindObjectsOfType<Light>())
+        {
+            if (linterna.name.StartsWith("LuzEmergencia")) linterna.transform.SetParent(luzes.transform);
+        }
+        luzes.AddComponent<LucesAlarma>();
     }
 
     void CrearNavMesh()

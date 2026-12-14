@@ -64,6 +64,8 @@ public class SimulacroManager : MonoBehaviour
         foreach (var fuego in FindObjectsOfType<FuegoPropagable>()) fuego.Encender();
         foreach (var humo in FindObjectsOfType<HumoAmbiente>()) humo.Activar();
         foreach (var luces in FindObjectsOfType<LucesAlarma>()) luces.Activar();
+        foreach (var señal in FindObjectsOfType<SenalSalida>()) señal.ConfigurarEstado(SenalSalida.EstadoSeñal.Emergencia);
+        foreach (var alarma in FindObjectsOfType<AlarmaAudio>()) alarma.Activar();
 
         Invoke(nameof(ActivarPropagacion), 12f);
     }

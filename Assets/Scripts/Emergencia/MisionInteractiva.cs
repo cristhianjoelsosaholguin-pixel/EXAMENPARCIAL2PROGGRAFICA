@@ -25,10 +25,14 @@ public class MisionInteractiva : MonoBehaviour
         {
             cumplida = true;
             if (pulsador) SimulacroManager.Instancia.ActivarPulsador();
-            if (revisarPuerta) SimulacroManager.Instancia.CerrarPuerta();
+            if (revisarPuerta)
+            {
+                SimulacroManager.Instancia.CerrarPuerta();
+                foreach (var humo in FindObjectsOfType<HumoAmbiente>()) humo.FrenarHumo();
+            }
             Renderer r = GetComponent<Renderer>();
             if (r != null) r.material.color = Color.green;
-            Debug.Log(pulsador ? "Pulsador activado." : "Puerta cerrada y aula revisada.");
+            Debug.Log(pulsador ? "Pulsador activado." : "Puerta cerrada y humo reducido.");
         }
     }
 }
