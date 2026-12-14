@@ -9,8 +9,11 @@ public class SaludJugador : MonoBehaviour
 {
     [Header("Vida")]
     [SerializeField] float vidaMaxima = 100f;
-    [SerializeField] float danoPorSegundo = 20f;
+    [SerializeField] float danoFuegoPorSegundo = 20f;
+    [SerializeField] float danoHumoParado = 8f;
+    [SerializeField] float danoHumoAgachado = 2f;
     [SerializeField] float segundosEnLlamas = 2f;   // sigue ardiendo un rato después de salir del fuego
+    [SerializeField] float danoPorSegundoAgachado = 10f;
  
     [Header("Referencias")]
     [SerializeField] ControladorPrimeraPersona controlador;
@@ -23,6 +26,8 @@ public class SaludJugador : MonoBehaviour
     float vida;
     float tiempoEnLlamas;   // segundos que le quedan ardiendo
     bool derrotado;
+ 
+    public float Salud => vida;
  
     void Start()
     {
@@ -43,58 +48,35 @@ public class SaludJugador : MonoBehaviour
         if (derrotado)
         {
             // Con R se vuelve a cargar la escena desde el principio.
-            if (Keyboard.current.rKey.wasPressedThisFrame)
-            {
+            if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-            }
             return;
         }
  
         bool ardiendo = tiempoEnLlamas > 0f;
-        if (ardiendo)
+        if (ardiendo) tiempoEnLlamas -= Time.deltaTime;
+ 
+        if (HumoAmbiente.HayHumoActivo)
         {
-            tiempoEnLlamas -= Time.deltaTime;
-            // Time.deltaTime son los segundos desde el cuadro anterior:
-            // multiplicar por él hace que se pierda danoPorSegundo en cada segundo.
-            vida -= danoPorSegundo * Time.deltaTime;
-            barraVida.value = vida;
-            if (vida <= 0f)
-            {
-                Perder();
-                return;
-            }
+            bool agachado = controlador != null && controlador.EstaAgachado;
+            vida -= (ardiendo ? danoFuegoPorSegundo : (agachado ? danoHumoAgachado : danoHumoParado)) * Time.deltaTime;
+        }
+        else if (ardiendo)
+        {
+            vida -= danoFuegoPorSegundo * Time.deltaTime;
         }
  
-        MostrarQuemadura(ardiendo);
-    }
- 
-    void MostrarQuemadura(bool ardiendo)
-    {
-        // Cuanta menos vida, más roja la pantalla. Mientras arde, además titila.
-        float alfa = (1f - vida / vidaMaxima) * 0.5f;
-        if (ardiendo)
+        barraVida.value = vida;
+        if (vida <= 0f)
         {
-            alfa += 0.15f + Mathf.PingPong(Time.time * 2f, 0.15f);
-        }
-        Color color = pantallaRoja.color;
-        color.a = alfa;
-        pantallaRoja.color = color;
- 
-        // Enciende o apaga las llamas y el sonido solo cuando cambia el estado.
-        if (ardiendo && !llamasEnVista.isPlaying)
-        {
-            llamasEnVista.Play();
-            sonidoQuemadura.Play();
-        }
-        else if (!ardiendo && llamasEnVista.isPlaying)
-        {
-            llamasEnVista.Stop();
-            sonidoQuemadura.Stop();
+            Perder();
+            return;
         }
     }
  
     void Perder()
     {
+        if (derrotado) return;
         derrotado = true;
         vida = 0f;
         barraVida.value = 0f;
